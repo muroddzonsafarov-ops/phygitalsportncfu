@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+
+<meta charset="UTF-8">
+<title>Phygital Sport</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== BASE ===== */
+
+body {
+    margin:0;
+    font-family:'Rajdhani', sans-serif;
+    color:white;
+    overflow-x:hidden;
+
+    background:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+    radial-gradient(circle at top, #111827 0%, #020617 45%, #000000 100%);
+
+    background-size:
+    40px 40px,
+    40px 40px,
+    cover;
+
+    animation: moveGrid 15s linear infinite;
+}
+
+@keyframes moveGrid {
+
+    0%{
+        background-position:0 0,0 0,center;
+    }
+
+    100%{
+        background-position:40px 40px,40px 40px,center;
+    }
+}
+
+/* LIGHT */
+
+body::before{
+    content:"";
+    position:fixed;
+    top:-200px;
+    left:50%;
+    transform:translateX(-50%);
+    width:1200px;
+    height:500px;
+    background:radial-gradient(circle,
+    rgba(59,130,246,0.18),
+    transparent 70%);
+    pointer-events:none;
+    z-index:-2;
+}
+
+/* SPORT LINES */
+
+.sport-lines{
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+.line{
+    position:absolute;
+    width:2px;
+    height:200px;
+    background:linear-gradient(transparent,#22c55e,transparent);
+    opacity:0.2;
+    animation:moveLine linear infinite;
+}
+
+.line:nth-child(1){
+    left:10%;
+    animation-duration:7s;
+}
+
+.line:nth-child(2){
+    left:30%;
+    animation-duration:10s;
+}
+
+.line:nth-child(3){
+    left:50%;
+    animation-duration:6s;
+}
+
+.line:nth-child(4){
+    left:70%;
+    animation-duration:12s;
+}
+
+.line:nth-child(5){
+    left:90%;
+    animation-duration:8s;
+}
+
+@keyframes moveLine{
+
+    from{
+        transform:translateY(-250px);
+    }
+
+    to{
+        transform:translateY(120vh);
+    }
+}
+
+/* ===== HEADER ===== */
+
+header{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:0 20px;
+}
+
+/* TITLE */
+
+h1{
+    font-size:82px;
+    font-family:'Orbitron', sans-serif;
+    font-weight:900;
+    margin:0;
+
+    background: linear-gradient(90deg,#22c55e,#3b82f6,#9333ea);
+    -webkit-background-clip:text;
+    color:transparent;
+
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow{
+
+    from{
+        filter: drop-shadow(0 0 10px #22c55e);
+    }
+
+    to{
+        filter: drop-shadow(0 0 30px #9333ea);
+    }
+}
+
+/* SUBTITLE */
+
+header p{
+    font-family:'Orbitron', sans-serif;
+    font-size:34px;
+    letter-spacing:3px;
+    color:#cbd5e1;
+    margin-top:10px;
+    text-shadow:0 0 12px rgba(59,130,246,0.8);
+}
+
+/* BUTTON */
+
+button{
+    padding:16px 40px;
+    font-size:22px;
+    border:none;
+    border-radius:40px;
+    margin-top:25px;
+
+    background:linear-gradient(90deg,#22c55e,#3b82f6);
+
+    color:white;
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 25px rgba(59,130,246,0.7);
+}
+
+/* ===== SECTIONS ===== */
+
+section{
+    padding:100px 20px;
+    text-align:center;
+
+    opacity:0;
+    transform:translateY(50px);
+
+    transition:1s;
+}
+
+section.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* TITLES */
+
+h2{
+    font-family:'Orbitron', sans-serif;
+    font-size:48px;
+    margin-bottom:25px;
+
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+/* TEXT */
+
+section p{
+    font-size:26px;
+    line-height:1.7;
+    color:#cbd5e1;
+
+    max-width:1000px;
+    margin:auto;
+}
+
+/* ===== CARDS ===== */
+
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    border-top:2px solid #22c55e;
+    padding-top:40px;
+}
+
+.cards a{
+    text-decoration:none;
+    color:white;
+}
+
+.card{
+    width:280px;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    backdrop-filter:blur(15px);
+
+    background:rgba(255,255,255,0.05);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    transition:0.4s;
+
+    position:relative;
+
+    overflow:hidden;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.card:hover {
+
+    transform:translateY(-15px) scale(1.05);
+
+    box-shadow:
+    0 0 25px rgba(59,130,246,0.6),
+    0 0 40px rgba(34,197,94,0.3);
+}
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:100%;
+    height:2px;
+
+    background:linear-gradient(90deg,#22c55e,#3b82f6,#9333ea);
+
+    top:0;
+    left:-100%;
+
+    transition:0.5s;
+}
+
+.card:hover::before{
+    left:0;
+}
+
+.card h3{
+    font-size:34px;
+    font-family:'Orbitron', sans-serif;
+}
+
+/* ===== GAME BOX ===== */
+
+.box{
+    width:320px;
+    height:180px;
+
+    margin:25px auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:18px;
+
+    font-size:28px;
+
+    transition:0.3s;
+}
+
+/* ===== AIM ===== */
+
+#aimArea{
+    width:320px;
+    height:320px;
+
+    margin:20px auto;
+
+    background:#111827;
+
+    position:relative;
+
+    border:2px solid #22c55e;
+
+    border-radius:20px;
+
+    overflow:hidden;
+}
+
+.target{
+    width:38px;
+    height:38px;
+
+    background:#22c55e;
+
+    border-radius:50%;
+
+    position:absolute;
+
+    box-shadow:0 0 15px #22c55e;
+
+    cursor:pointer;
+}
+
+/* ===== TRACK ===== */
+
+#trackArea{
+    width:320px;
+    height:320px;
+
+    margin:20px auto;
+
+    background:#0f172a;
+
+    border:2px solid #3b82f6;
+
+    border-radius:20px;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.dot{
+    width:20px;
+    height:20px;
+
+    border-radius:50%;
+
+    background:#ef4444;
+
+    position:absolute;
+
+    transition:0.2s;
+}
+
+/* RESULTS */
+
+#result,
+#aimResult,
+#trackResult{
+    font-size:24px;
+    margin-top:20px;
+    color:#e2e8f0;
+    white-space:pre-line;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SPORT EFFECTS -->
+
+<div class="sport-lines">
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+</div>
+
+<header>
+
+<h1>Фиджитал спорт</h1>
+
+<p>БУДУЩЕЕ СПОРТА УЖЕ ЗДЕСЬ</p>
+
+<a href="#types">
+<button>Начать</button>
+</a>
+
+</header>
+
+<section>
+
+<h2>Что это?</h2>
+
+<p>
+Термин «фиджитал» объединяет physical и digital —
+это синтез физической активности и цифровых технологий
+в едином соревновательном формате.
+</p>
+
+</section>
+
+<!-- DISCIPLINES -->
+
+<section id="types">
+
+<h2>Дисциплины фиджитал спорта</h2>
+
+<div class="cards">
+
+<a href="sport.html" class="card">
+
+<div style="font-size:60px;">⚽</div>
+
+<h3>Спорт</h3>
+
+<p>Футбол, хоккей, гонки — игра + реальное поле</p>
+
+</a>
+
+<a href="tactics.html" class="card">
+
+<div style="font-size:60px;">🔫</div>
+
+<h3>Тактика</h3>
+
+<p>Шутеры + лазертаг, командная стратегия</p>
+
+</a>
+
+<a href="strategy.html" class="card">
+
+<div style="font-size:60px;">🧠</div>
+
+<h3>Стратегия</h3>
+
+<p>Dota 2 и MOBA — мышление и контроль</p>
+
+</a>
+
+<a href="speed.html" class="card">
+
+<div style="font-size:60px;">⚡</div>
+
+<h3>Скорость</h3>
+
+<p>Спидраны и реакция</p>
+
+</a>
+<a href="recommendations.html" class="card">
+
+<div style="font-size:60px;">📊</div>
+
+<h3>Рекомендации</h3>
+
+<p>Внедрение фиджитал-спорта в вузах</p>
+
+</a>
+
+</div>
+
+</section>
+
+<!-- GAMES -->
+
+<section id="games">
+
+<h2>Тренажёры</h2>
+
+<!-- REACTION -->
+
+<h3>Реакция</h3>
+
+<div id="reactionBox" class="box" style="background:#ef4444;">
+СТАРТ
+</div>
+
+<button onclick="startReaction()">Старт</button>
+
+<p id="result"></p>
+
+<!-- AIM -->
+
+<h3>Aim + Logic</h3>
+
+<div id="aimArea"></div>
+
+<button onclick="startAim()">Старт</button>
+
+<p id="aimResult"></p>
+
+<!-- TRACK -->
+
+<h3>Visual Tracking</h3>
+
+<div id="trackArea"></div>
+
+<button onclick="startTrack()">Старт</button>
+
+<p id="trackResult"></p>
+
+</section>
+
+<script>
+
+/* SCROLL */
+
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+
+    const trigger = window.innerHeight * 0.85;
+
+    sections.forEach(sec => {
+
+        if(sec.getBoundingClientRect().top < trigger){
+            sec.classList.add("show");
+        }
+
+    });
+
+});
+
+/* REACTION */
+
+let reactionAttempts = 0;
+let reactionResults = [];
+let startTime;
+let waiting = false;
+
+function startReaction(){
+
+    if(reactionAttempts >= 5){
+        document.getElementById("result").innerText =
+        "Перезагрузи страницу для новой серии";
+        return;
+    }
+
+    const box = document.getElementById("reactionBox");
+
+    box.style.background="#ef4444";
+
+    waiting = true;
+
+    setTimeout(()=>{
+
+        box.style.background="#22c55e";
+
+        startTime = Date.now();
+
+        waiting = false;
+
+    }, Math.random()*2000+1000);
+
+}
+
+document.getElementById("reactionBox").onclick = ()=>{
+
+    if(waiting){
+        document.getElementById("result").innerText =
+        "Слишком рано!";
+        return;
+    }
+
+    if(!startTime) return;
+
+    let time = Date.now() - startTime;
+
+    reactionResults.push(time);
+
+    reactionAttempts++;
+
+    document.getElementById("result").innerText =
+    "Попытка " + reactionAttempts + ": " + time + " мс";
+
+    startTime = null;
+
+    if(reactionAttempts === 5){
+
+        let avg =
+        reactionResults.reduce((a,b)=>a+b,0)/5;
+
+        let advice = "";
+
+        if(avg > 400)
+            advice = "⚠ Медленная реакция";
+
+        else if(avg > 250)
+            advice = "👍 Хорошо";
+
+        else
+            advice = "🔥 Отличная реакция";
+
+        document.getElementById("result").innerText +=
+        "\nСреднее: " + Math.round(avg) + " мс\n" + advice;
+
+    }
+
+};
+
+/* AIM */
+
+let score = 0;
+let timeLeft = 60;
+let aimTimer;
+let logicTimer;
+
+function startAim(){
+
+    score = 0;
+    timeLeft = 60;
+
+    document.getElementById("aimArea").innerHTML = "";
+
+    spawnTarget();
+
+    askLogic();
+
+    aimTimer = setInterval(()=>{
+
+        timeLeft--;
+
+        document.getElementById("aimResult").innerText =
+        "Очки: " + score + " | Время: " + timeLeft;
+
+        if(timeLeft <= 0){
+
+            clearInterval(aimTimer);
+            clearInterval(logicTimer);
+
+            endAim();
+
+        }
+
+    },1000);
+
+}
+
+function spawnTarget(){
+
+    const area =
+    document.getElementById("aimArea");
+
+    const t =
+    document.createElement("div");
+
+    t.className = "target";
+
+    t.style.top =
+    Math.random()*270 + "px";
+
+    t.style.left =
+    Math.random()*270 + "px";
+
+    t.onclick = ()=>{
+
+        score++;
+
+        t.remove();
+
+        spawnTarget();
+
+    };
+
+    area.appendChild(t);
+
+    setTimeout(()=>{
+
+        if(t.parentNode){
+
+            t.remove();
+
+            spawnTarget();
+
+        }
+
+    },1200);
+
+}
+
+function askLogic(){
+
+    logicTimer = setInterval(()=>{
+
+        let a =
+        Math.floor(Math.random()*10+1);
+
+        let b =
+        Math.floor(Math.random()*10+1);
+
+        let answer =
+        prompt(a + " × " + b + " = ?");
+
+        if(answer == a*b)
+            score += 2;
+
+        else
+            score -= 1;
+
+    },8000);
+
+}
+
+function endAim(){
+
+    let text = "";
+
+    if(score < 20)
+        text = "⚠ Слабая точность";
+
+    else if(score < 40)
+        text = "👍 Средний уровень";
+
+    else
+        text = "🔥 Отличный игрок";
+
+    document.getElementById("aimResult").innerText =
+    "Очки: " + score + "\n" + text;
+
+}
+
+/* TRACK */
+
+let trackRound = 0;
+let trackTimes = [];
+let trackStart;
+
+function startTrack(){
+
+    trackRound = 0;
+
+    trackTimes = [];
+
+    nextRound();
+
+}
+
+function nextRound(){
+
+    if(trackRound >= 5){
+
+        let avg =
+        trackTimes.reduce((a,b)=>a+b,0)/5;
+
+        let text = "";
+
+        if(avg > 700)
+            text = "⚠ Плохое отслеживание";
+
+        else if(avg > 400)
+            text = "👍 Нормально";
+
+        else
+            text = "🔥 Отлично";
+
+        document.getElementById("trackResult").innerText =
+        "Среднее: " + Math.round(avg) + " мс\n" + text;
+
+        return;
+
+    }
+
+    const area =
+    document.getElementById("trackArea");
+
+    area.innerHTML = "";
+
+    let dots = [];
+
+    for(let i=0;i<5;i++){
+
+        const d =
+        document.createElement("div");
+
+        d.className = "dot";
+
+        d.style.top =
+        Math.random()*280 + "px";
+
+        d.style.left =
+        Math.random()*280 + "px";
+
+        area.appendChild(d);
+
+        dots.push(d);
+
+    }
+
+    let target =
+    dots[Math.floor(Math.random()*dots.length)];
+
+    setTimeout(()=>{
+
+        target.style.background="#22c55e";
+
+        trackStart = Date.now();
+
+        target.onclick = ()=>{
+
+            let t =
+            Date.now() - trackStart;
+
+            trackTimes.push(t);
+
+            trackRound++;
+
+            nextRound();
+
+        };
+
+    },2000);
+
+}
+
+</script>
+
+</body>
+</html>

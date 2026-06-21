@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+
+<meta charset="UTF-8">
+<title>Рекомендации | Phygital Sport</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== BASE (копия твоего стиля) ===== */
+
+body {
+    margin:0;
+    font-family:'Rajdhani', sans-serif;
+    color:white;
+
+    background:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+    radial-gradient(circle at top, #111827 0%, #020617 45%, #000000 100%);
+
+    background-size:40px 40px, 40px 40px, cover;
+}
+
+h1,h2{
+    font-family:'Orbitron', sans-serif;
+    text-align:center;
+}
+
+/* HEADER */
+
+header{
+    padding:80px 20px;
+    text-align:center;
+}
+
+h1{
+    font-size:52px;
+    background:linear-gradient(90deg,#22c55e,#3b82f6,#9333ea);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+/* TABS */
+
+.tabs{
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+}
+
+.tab-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.tab-btn{
+    padding:10px 18px;
+    border-radius:30px;
+    border:1px solid #22c55e;
+    background:transparent;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.tab-btn:hover{
+    box-shadow:0 0 15px rgba(34,197,94,0.5);
+}
+
+.tab-btn.active{
+    background:linear-gradient(90deg,#22c55e,#3b82f6);
+}
+
+.tab-content{
+    display:none;
+    padding:20px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.1);
+    font-size:22px;
+    line-height:1.6;
+    color:#cbd5e1;
+}
+
+.tab-content.active{
+    display:block;
+}
+
+/* BUTTON BACK */
+
+.back{
+    display:block;
+    width:max-content;
+    margin:20px auto;
+    padding:12px 25px;
+    border-radius:30px;
+    background:linear-gradient(90deg,#22c55e,#3b82f6);
+    color:white;
+    text-decoration:none;
+    font-family:'Orbitron';
+}
+.kpi{
+    max-width:900px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    margin-top:20px;
+}
+
+.kpi-item p{
+    margin:0;
+    font-size:20px;
+    color:#cbd5e1;
+}
+
+.kpi-item span{
+    float:right;
+    color:#22c55e;
+    font-family:'Orbitron';
+}
+
+.bar{
+    width:100%;
+    height:14px;
+    background:rgba(255,255,255,0.08);
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:8px;
+}
+
+.fill{
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#22c55e,#3b82f6,#9333ea);
+    border-radius:20px;
+    transition:2s ease;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Рекомендации по внедрению фиджитал-спорта в вуз</h1>
+
+<p style="color:#cbd5e1; font-size:20px;">
+Тактическая стрельба как модель интеграции Digital + Physical формата
+</p>
+
+<a class="back" href="index.html">← На главную</a>
+
+</header>
+
+<div class="tabs">
+
+<div class="tab-buttons">
+
+<button class="tab-btn active" onclick="openTab(event,'t1')">Обоснование</button>
+<button class="tab-btn" onclick="openTab(event,'t2')">Структура</button>
+<button class="tab-btn" onclick="openTab(event,'t3')">Инфраструктура</button>
+<button class="tab-btn" onclick="openTab(event,'t4')">Этапы</button>
+<button class="tab-btn" onclick="openTab(event,'t5')">Эффект</button>
+<button class="tab-btn" onclick="openTab(event,'t6')">KPI</button>
+
+</div>
+
+<div id="t1" class="tab-content active">
+
+Фиджитал-спорт представляет собой интеграцию цифровой и физической активности, формируя новый формат спортивной подготовки в высшей школе.
+
+<br><br>
+
+Его внедрение обусловлено несколькими факторами:
+
+<br><br>
+
+• цифровизация досуга студентов и рост киберспорта  
+• снижение физической активности молодежи  
+• необходимость новых мотивационных форм занятий ФК  
+• развитие компетенций XXI века (soft + cognitive skills)
+
+<br><br>
+
+Фиджитал-спорт выступает инструментом модернизации физического воспитания.
+
+<br><br>
+
+<b>Ключевая модель внедрения:</b> дисциплина «Тактическая стрельба», объединяющая digital и physical этапы.
+</div>
+
+<div id="t2" class="tab-content">
+
+<b>Дисциплина «Тактическая стрельба»</b> включает два взаимосвязанных этапа:
+
+<br><br>
+
+<b>1. Digital этап</b><br>
+• Counter-Strike 2<br>
+• Counter-Strike: Global Offensive<br>
+• Warface<br>
+• Standoff 2<br><br>
+
+Задачи этапа:
+- развитие тактического мышления
+- командная координация
+- реакция и принятие решений
+
+<br><br>
+
+<b>2. Physical этап</b><br>
+• Лазертаг (командная военно-тактическая игра)<br><br>
+
+Задачи этапа:
+- реализация тактических решений в реальной среде
+- физическая активность
+- взаимодействие в пространстве
+
+<br><br>
+
+<b>Синергия этапов</b> обеспечивает переход навыков из цифровой среды в физическую.
+</div>
+
+<div id="t3" class="tab-content">
+
+<b>Для внедрения требуется:</b>
+
+<br><br>
+
+<b>Digital зона:</b>
+<br>
+• 10–20 игровых ПК<br>
+• стабильный интернет<br>
+• наушники и периферия<br>
+• игровые клиенты CS2 / CS:GO / Warface / Standoff 2<br><br>
+
+<b>Требования к классу:</b>
+- вентиляция и кондиционирование  
+- разделение команд (≥10 м или шумозащитные экраны)  
+- зона для зрителей  
+
+<br><br>
+
+<b>Physical зона:</b>
+<br>
+• лазертаг-арена 500–2000 м²<br>
+• игровые укрытия<br>
+• система фиксации попаданий<br>
+• защитная экипировка<br>
+
+<br><br>
+
+<b>Дополнительно:</b>
+- судейская зона  
+- техническая поддержка  
+- система фиксации результатов
+</div>
+
+<div id="t4" class="tab-content">
+
+<b>Этап 1 — организационный</b><br>
+• создание спортивных секций<br>
+• формирование студенческих команд<br>
+• подготовка регламента соревнований<br>
+
+<br>
+
+<b>Этап 2 — материально-технический</b><br>
+• оснащение компьютерных классов<br>
+• подготовка лазертаг-площадки<br>
+• тестирование оборудования<br>
+
+<br>
+
+<b>Этап 3 — пилотный запуск</b><br>
+• проведение первых турниров<br>
+• корректировка правил<br>
+• оценка эффективности модели<br>
+
+<br>
+
+<b>Этап 4 — интеграция</b><br>
+• включение в систему внеучебной деятельности<br>
+• регулярные соревнования<br>
+• развитие студенческой лиги
+</div>
+<div id="t5" class="tab-content">
+
+<b>Педагогический эффект:</b><br>
+• развитие когнитивных навыков<br>
+• улучшение реакции и внимания<br>
+• формирование стратегического мышления<br>
+
+<br>
+
+<b>Социальный эффект:</b><br>
+• повышение вовлеченности студентов<br>
+• развитие командной культуры<br>
+• снижение цифровой изоляции<br>
+
+<br>
+
+<b>Физический эффект:</b><br>
+• повышение двигательной активности<br>
+• развитие координации и выносливости<br>
+
+<br>
+
+<b>Стратегическая значимость:</b><br>
+Фиджитал-спорт формирует новую модель физического воспитания, соответствующую цифровой эпохе.
+</div>
+
+<div id="t6" class="tab-content">
+
+<h3>Прогнозируемые показатели эффективности внедрения</h3>
+
+<p>Оценка влияния фиджитал-спорта на студентов и учебный процесс.</p>
+
+<br>
+
+<div class="kpi">
+
+<div class="kpi-item">
+<p>Вовлечённость студентов</p>
+<div class="bar"><div class="fill" data-value="85"></div></div>
+<span>85%</span>
+</div>
+
+<div class="kpi-item">
+<p>Рост мотивации к ФК</p>
+<div class="bar"><div class="fill" data-value="78"></div></div>
+<span>78%</span>
+</div>
+
+<div class="kpi-item">
+<p>Командное взаимодействие</p>
+<div class="bar"><div class="fill" data-value="92"></div></div>
+<span>92%</span>
+</div>
+
+<div class="kpi-item">
+<p>Снижение пропусков занятий</p>
+<div class="bar"><div class="fill" data-value="64"></div></div>
+<span>64%</span>
+</div>
+
+<div class="kpi-item">
+<p>Развитие реакций и когнитивных навыков</p>
+<div class="bar"><div class="fill" data-value="88"></div></div>
+<span>88%</span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function animateKPI(){
+
+    let fills =
+    document.querySelectorAll(".fill");
+
+    fills.forEach(f => {
+
+        let value =
+        f.getAttribute("data-value");
+
+        f.style.width = "0";
+
+        setTimeout(()=>{
+
+            f.style.width = value + "%";
+
+        },200);
+
+    });
+
+}
+
+function openTab(evt, id){
+
+    let tabs =
+    document.querySelectorAll(".tab-content");
+
+    tabs.forEach(t =>
+        t.classList.remove("active")
+    );
+
+    let btns =
+    document.querySelectorAll(".tab-btn");
+
+    btns.forEach(b =>
+        b.classList.remove("active")
+    );
+
+    document
+    .getElementById(id)
+    .classList.add("active");
+
+    evt.currentTarget
+    .classList.add("active");
+
+    if(id === "t6"){
+        animateKPI();
+    }
+
+}
+
+</script>
+
+</body>
+</html>
